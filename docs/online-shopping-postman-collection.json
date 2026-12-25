@@ -1,0 +1,312 @@
+{
+  "info": {
+    "name": "Online Shopping Microservices (API Gateway 8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "End-to-end Postman collection for Product, User, Order, and Payment services routed through API Gateway (http://localhost:8080)."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Products",
+      "item": [
+        {
+          "name": "Add Product (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Laptop\",\n  \"description\": \"Dell Inspiron Laptop\",\n  \"price\": 55000,\n  \"quantity\": 10\n}"
+            },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get All Products (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Get Product by ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/1"
+          }
+        },
+        {
+          "name": "Update Product (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"HP Laptop\",\n  \"description\": \"HP Pavilion Laptop\",\n  \"price\": 60000,\n  \"quantity\": 15\n}"
+            },
+            "url": "{{baseUrl}}/api/products/1"
+          }
+        },
+        {
+          "name": "Reduce Stock (200)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/products/1/reduce-stock?quantity=2"
+          }
+        },
+        {
+          "name": "Restore Stock (200)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/products/1/restore-stock?quantity=2"
+          }
+        },
+        {
+          "name": "Error: Missing Product (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/products/99999"
+          }
+        },
+        {
+          "name": "Error: Invalid Product Input (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"price\": -10,\n  \"quantity\": -1\n}"
+            },
+            "url": "{{baseUrl}}/api/products"
+          }
+        },
+        {
+          "name": "Error: Insufficient Stock (409)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/products/1/reduce-stock?quantity=999"
+          }
+        },
+        {
+          "name": "Delete Product (204)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/products/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Users",
+      "item": [
+        {
+          "name": "Register User (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret123\",\n  \"phone\": \"1234567890\",\n  \"address\": \"123 Main St\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Get All Users (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Get User by ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        },
+        {
+          "name": "Update User (200)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Updated\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"newpass123\",\n  \"phone\": \"9999999999\",\n  \"address\": \"456 Oak St\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        },
+        {
+          "name": "Error: Duplicate Email (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Alice Duplicate\",\n  \"email\": \"alice@example.com\",\n  \"password\": \"secret123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Error: Invalid User Input (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\",\n  \"password\": \"\"\n}"
+            },
+            "url": "{{baseUrl}}/api/users"
+          }
+        },
+        {
+          "name": "Error: Missing User (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/users/99999"
+          }
+        },
+        {
+          "name": "Delete User (204)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/users/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Orders",
+      "item": [
+        {
+          "name": "Place Order - Success / PAID (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"quantity\": 2,\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Place Order - Failed Payment / FAILED + Stock Restored (201)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"quantity\": 2,\n  \"paymentMethod\": \"CARD\",\n  \"simulateFailure\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get All Orders (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Get Order by ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/1"
+          }
+        },
+        {
+          "name": "Get Orders by User ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/user/1"
+          }
+        },
+        {
+          "name": "Cancel Order - Restores Stock (200)",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/orders/1/status?status=CANCELLED"
+          }
+        },
+        {
+          "name": "Error: Unknown User (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 99999,\n  \"productId\": 1,\n  \"quantity\": 1,\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Error: Unknown Product (404)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 99999,\n  \"quantity\": 1,\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Error: Low Stock (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"productId\": 1,\n  \"quantity\": 999,\n  \"paymentMethod\": \"COD\",\n  \"simulateFailure\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/orders"
+          }
+        },
+        {
+          "name": "Error: Missing Order (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/orders/99999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Payments",
+      "item": [
+        {
+          "name": "Get Payment by ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/1"
+          }
+        },
+        {
+          "name": "Get Payment by Order ID (200)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/order/1"
+          }
+        },
+        {
+          "name": "Error: Missing Payment (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/payments/99999"
+          }
+        }
+      ]
+    }
+  ]
+}
